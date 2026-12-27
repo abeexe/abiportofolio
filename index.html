@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Abimanyu Erwantama — Automation Engineering &amp; Industrial IoT Portfolio</title>
+
+  <!-- SEO & Social Metadata -->
+  <meta name="description" content="Personal portfolio of Abimanyu Erwantama (abeexe) — Automation Engineering Student at Politeknik Negeri Madiun specializing in Industrial IoT, PLC Programming, SCADA Systems, Embedded Systems, and Web-based Monitoring.">
+  <meta name="keywords" content="Abimanyu Erwantama, abeexe, Industrial Automation, Industrial IoT, PLC Programming, SCADA Systems, Embedded Systems, ESP32, Politeknik Negeri Madiun, Teknologi Rekayasa Otomasi, Ponorogo">
+  <meta name="author" content="Abimanyu Erwantama">
+  <meta name="theme-color" content="#07090F">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abimanyu Erwantama — Industrial Automation &amp; IIoT Portfolio">
+  <meta property="og:description" content="Building Intelligent Systems Through Automation &amp; Innovation. Automation Engineering Student at Politeknik Negeri Madiun.">
+
+  <!-- Google Fonts: Syne, Space Grotesk, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="effects.css">
+  <link rel="stylesheet" href="envelope.css">
+  <link rel="stylesheet" href="builder.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <!-- Skip Link for Accessibility -->
+  <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Custom Desktop Cursor (Disabled automatically on touch devices) -->
+  <div class="cursor" id="customCursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring">
+      <span class="cursor__label" id="cursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- Intro Loading Screen -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__grid"></div>
+    <div class="preloader__inner">
+      <div class="preloader__meta">
+        <span>SYS.INIT // PORTFOLIO_2026</span>
+        <span>@ABEEXE</span>
+      </div>
+      <div class="preloader__monogram" aria-label="AE">
+        <span class="preloader__letter">A</span>
+        <span class="preloader__letter">E</span>
+        <span class="preloader__dot">.</span>
+      </div>
+      <div class="preloader__progress-wrap">
+        <div class="preloader__bar">
+          <div class="preloader__bar-fill" id="preloaderFill"></div>
+        </div>
+        <div class="preloader__status">
+          <span data-i18n="preloaderStatus">CALIBRATING INTERFACE</span>
+          <span class="preloader__percent" id="preloaderPercent">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast__indicator"></span>
+    <span class="toast__message" id="toastMessage"></span>
+  </div>
+
+  <!-- Vanta.js Satellite Network Background (Active on sections after Hero) -->
+  <div class="vanta-bg" id="vantaBg" aria-hidden="true">
+    <canvas class="vanta-satellites" id="satelliteCanvas"></canvas>
+  </div>
+
+  <!-- Architectural Background Grid -->
+  <div class="bg-grid" aria-hidden="true">
+    <div class="bg-grid__line"></div>
+    <div class="bg-grid__line"></div>
+    <div class="bg-grid__line"></div>
+    <div class="bg-grid__line"></div>
+    <div class="bg-grid__line"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="header" id="siteHeader">
+    <div class="container header__inner">
+      <a href="#hero" class="brand" aria-label="Abimanyu Erwantama Home" data-cursor="interactive">
+        <span class="brand__mark">ABE<span class="accent-dot">.</span></span>
+        <span class="brand__sub">TRO // PNM</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary Navigation">
+        <ul class="nav__list">
+          <li><a href="#about" class="nav__link" data-section="about" data-i18n="navAbout" data-cursor="interactive">About</a></li>
+          <li><a href="#tools" class="nav__link" data-section="tools" data-i18n="navTools" data-cursor="interactive">Tools</a></li>
+          <li><a href="#ai-team" class="nav__link" data-section="ai-team" data-i18n="navAiTeam" data-cursor="interactive">AI Team</a></li>
+          <li><a href="#what-i-do" class="nav__link" data-section="what-i-do" data-i18n="navWhatIDo" data-cursor="interactive">Expertise</a></li>
+          <li><a href="#work" class="nav__link" data-section="work" data-i18n="navWork" data-cursor="interactive">Work</a></li>
+          <li><a href="#timeline" class="nav__link" data-section="timeline" data-i18n="navTimeline" data-cursor="interactive">Timeline</a></li>
+          <li><a href="#contact" class="nav__link" data-section="contact" data-i18n="navContact" data-cursor="interactive">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__controls">
+        <button
+          type="button"
+          class="control-btn"
+          id="langToggle"
+          aria-pressed="false"
+          aria-label="Switch language between English and Bahasa Indonesia"
+          data-cursor="interactive"
+          title="Switch Language (EN / ID)"
+        >
+          <span class="control-btn__icon-wrap"><i data-lucide="globe" class="control-btn__icon"></i></span>
+          <span class="control-btn__label control-btn__label--always" id="langLabel">EN / ID</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="soundToggle"
+          aria-pressed="false"
+          aria-label="Toggle interface sound effects"
+          data-cursor="interactive"
+          title="Sound Effects (Default OFF)"
+        >
+          <span class="control-btn__icon-wrap" id="soundIconWrap"><i data-lucide="volume-x" class="control-btn__icon"></i></span>
+          <span class="control-btn__label" id="soundLabel">SND: OFF</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="themeToggle"
+          aria-pressed="false"
+          aria-label="Switch color theme"
+          data-cursor="interactive"
+          title="Toggle Dark / Light Mode"
+        >
+          <span class="control-btn__icon-wrap" id="themeIconWrap"><i data-lucide="sun" class="control-btn__icon"></i></span>
+          <span class="control-btn__label" id="themeLabel">LIGHT</span>
+        </button>
+
+        <button
+          type="button"
+          class="control-btn"
+          id="fullscreenToggle"
+          aria-pressed="false"
+          aria-label="Toggle full screen"
+          data-cursor="interactive"
+          title="Toggle Fullscreen"
+        >
+          <span class="control-btn__icon-wrap" id="fullscreenIconWrap"><i data-lucide="maximize-2" class="control-btn__icon"></i></span>
+          <span class="control-btn__label" id="fullscreenLabel">FULL</span>
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer__inner container">
+      <div class="mobile-drawer__meta">NAVIGATION // @ABEEXE</div>
+      <ul class="mobile-drawer__list">
+        <li><a href="#about" class="mobile-drawer__link"><span>01</span> <em data-i18n="navAbout">About</em></a></li>
+        <li><a href="#tools" class="mobile-drawer__link"><span>02</span> <em data-i18n="navTools">Tools</em></a></li>
+        <li><a href="#ai-team" class="mobile-drawer__link"><span>03</span> <em data-i18n="navAiTeam">AI Team</em></a></li>
+        <li><a href="#what-i-do" class="mobile-drawer__link"><span>04</span> <em data-i18n="navWhatIDo">Expertise</em></a></li>
+        <li><a href="#work" class="mobile-drawer__link"><span>05</span> <em data-i18n="navWork">Work</em></a></li>
+        <li><a href="#timeline" class="mobile-drawer__link"><span>06</span> <em data-i18n="navTimeline">Timeline</em></a></li>
+        <li><a href="#contact" class="mobile-drawer__link"><span>07</span> <em data-i18n="navContact">Contact</em></a></li>
+      </ul>
+      <div class="mobile-drawer__footer">
+        <span>Politeknik Negeri Madiun</span>
+        <span>Ponorogo, East Java</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- SECTION 01 — HERO -->
+    <section class="hero section" id="hero">
+      <!-- Oversized Background Marquee Layer -->
+      <div class="hero__marquee" aria-hidden="true">
+        <div class="hero__marquee-track hero__marquee-track--primary">
+          <span class="hero__marquee-text">ABIMANYU ERWANTAMA &mdash; ABIMANYU ERWANTAMA &mdash; ABIMANYU ERWANTAMA &mdash;&nbsp;</span>
+          <span class="hero__marquee-text">ABIMANYU ERWANTAMA &mdash; ABIMANYU ERWANTAMA &mdash; ABIMANYU ERWANTAMA &mdash;&nbsp;</span>
+        </div>
+        <div class="hero__marquee-track hero__marquee-track--outline">
+          <span class="hero__marquee-text">AUTOMATION &middot; IIOT &middot; ABIMANYU ERWANTAMA &middot; SCADA &middot;&nbsp;</span>
+          <span class="hero__marquee-text">AUTOMATION &middot; IIOT &middot; ABIMANYU ERWANTAMA &middot; SCADA &middot;&nbsp;</span>
+        </div>
+      </div>
+
+      <div class="container hero__container">
+        <!-- Top Telemetry Row -->
+        <div class="hero__topbar hero-reveal">
+          <div class="status-pill">
+            <span class="status-pill__pulse" aria-hidden="true"></span>
+            <span data-i18n="heroStatus">OPEN TO INTERNSHIP OPPORTUNITIES</span>
+          </div>
+          <div class="hero__coords">
+            <span data-i18n="heroLocation">PONOROGO, EAST JAVA, INDONESIA</span>
+            <span class="divider-slash">/</span>
+            <span>@ABEEXE</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Editorial Split -->
+        <div class="hero__grid">
+          <div class="hero__content">
+            <p class="hero__eyebrow hero-reveal" data-i18n="heroEyebrow">
+              Politeknik Negeri Madiun &mdash; Teknologi Rekayasa Otomasi
+            </p>
+
+            <h1 class="hero__title">
+              <span class="line-wrap"><span class="line-inner hero-title-line">ABIMANYU</span></span>
+              <span class="line-wrap"><span class="line-inner hero-title-line">ERWANTAMA<span class="accent-dot">.</span></span></span>
+            </h1>
+
+            <p class="hero__role hero-reveal" data-i18n="heroRole">
+              Automation Engineering Student.
+            </p>
+
+            <p class="hero__headline hero-reveal">
+              Industrial IoT <span class="sep">&middot;</span> PLC Programming <span class="sep">&middot;</span> SCADA Systems
+            </p>
+
+            <p class="hero__tagline hero-reveal">
+              &ldquo;Building Intelligent Systems Through Automation &amp; Innovation.&rdquo;
+            </p>
+
+            <div class="hero__actions hero-reveal">
+              <a href="#work" class="btn btn--primary" data-cursor="interactive" data-cursor-text="WORK">
+                <span data-i18n="btnExplore">Explore My Work</span>
+                <i data-lucide="arrow-down-right" class="btn__icon"></i>
+              </a>
+              <button type="button" class="btn btn--secondary" id="downloadCvBtn" data-cursor="interactive" data-cursor-text="PDF">
+                <span data-i18n="btnCv">Download CV</span>
+                <i data-lucide="download" class="btn__icon"></i>
+              </button>
+            </div>
+
+            <div class="hero__socials hero-reveal" aria-label="Social Media Links">
+              <span class="hero__socials-label" data-i18n="connectLabel">CONNECT //</span>
+              <div class="social-links">
+                <a href="https://www.linkedin.com/in/abimanyu-erwantama-88191043a/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn" data-cursor="interactive">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="https://github.com/abeexe" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub" data-cursor="interactive">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                </a>
+                <a href="https://www.instagram.com/manyu.e/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram" data-cursor="interactive">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@mnyu.erw" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="TikTok" data-cursor="interactive">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portrait Frame -->
+          <div class="hero__media">
+            <div class="hero__photo-frame hero-image-reveal" id="heroPhotoFrame">
+              <div class="frame-corner frame-corner--tl" aria-hidden="true"></div>
+              <div class="frame-corner frame-corner--tr" aria-hidden="true"></div>
+              <div class="frame-corner frame-corner--bl" aria-hidden="true"></div>
+              <div class="frame-corner frame-corner--br" aria-hidden="true"></div>
+
+              <div class="hero__photo-viewport">
+                <img
+                  src="profile.webp"
+                  alt="Abimanyu Erwantama — Automation Engineering Student"
+                  class="hero__photo-img"
+                  id="heroProfileImg"
+                  loading="eager"
+                  decoding="async"
+                >
+                <div class="hero__photo-fallback" id="heroPhotoFallback" aria-hidden="true">
+                  <div class="portrait-reticle">
+                    <span class="portrait-reticle__tag">ID // ABEEXE</span>
+                    <div class="portrait-reticle__circle"><span>AE</span></div>
+                    <p class="portrait-reticle__title">PORTRAIT</p>
+                    <p class="portrait-reticle__hint"><code>assets/images/profile.webp</code></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hero__photo-caption">
+                <span>FIG. 01 &mdash; ABIMANYU E.</span>
+                <span>TEKNOLOGI REKAYASA OTOMASI</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="hero__scroll hero-reveal">
+          <a href="#about" class="scroll-indicator" data-cursor="interactive">
+            <span class="scroll-indicator__track" aria-hidden="true">
+              <span class="scroll-indicator__thumb"></span>
+            </span>
+            <span class="scroll-indicator__text" data-i18n="scrollExplore">SCROLL TO EXPLORE</span>
+          </a>
+          <span class="hero__index">01 / 08</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 — ABOUT ME -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-index" data-i18n="aboutIndex">02 // PROFILE</span>
+          <h2 class="section-title"><span data-i18n="aboutTitle">ABOUT ME</span><span class="accent-dot">.</span></h2>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__lead reveal-up">
+            <p class="about__statement" data-i18n="aboutStatement">
+              Engineering practical automation systems that bridge physical hardware, control logic, and web-based intelligence.
+            </p>
+            <div class="about__badge-grid">
+              <div class="spec-item">
+                <span class="spec-item__label" data-i18n="labelFullName">FULL NAME</span>
+                <span class="spec-item__value">Abimanyu Erwantama</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-item__label" data-i18n="labelBirthDate">BIRTH DATE</span>
+                <span class="spec-item__value" data-i18n="valueBirthDate">19 June 2006</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-item__label" data-i18n="labelOrigin">ORIGIN</span>
+                <span class="spec-item__value" data-i18n="valueOrigin">Ponorogo, East Java</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-item__label" data-i18n="labelEducation">EDUCATION</span>
+                <span class="spec-item__value">Politeknik Negeri Madiun</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-item__label" data-i18n="labelMajor">MAJOR</span>
+                <span class="spec-item__value">Teknologi Rekayasa Otomasi</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-item__label">EMAIL</span>
+                <a href="mailto:abiroots22@gmail.com" class="spec-item__value spec-item__link" data-cursor="interactive">abiroots22@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__body reveal-up">
+            <p data-i18n="aboutP1">
+              I am an Automation Engineering student at Politeknik Negeri Madiun, originally from Ponorogo, East Java, Indonesia.
+            </p>
+            <p data-i18n="aboutP2">
+              My interests focus on Industrial Automation, Industrial Internet of Things, embedded systems, and intelligent monitoring solutions.
+            </p>
+            <p data-i18n="aboutP3">
+              Through academic and personal projects, I have explored hardware-software integration, sensor data acquisition, industrial communication, electronics wiring, and web-based monitoring systems.
+            </p>
+            <p data-i18n="aboutP4">
+              I enjoy turning engineering concepts into practical solutions through technology and continuous learning.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03 — I DO (APPLICATION LOGO GALLERY) -->
+    <section class="tools section" id="tools">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index" data-i18n="toolsIndex">03 // SOFTWARE &amp; PLATFORMS</span>
+            <h2 class="section-title"><span data-i18n="toolsTitle">I DO</span><span class="accent-dot">.</span></h2>
+          </div>
+          <p class="section-subtitle" data-i18n="toolsSubtitle">
+            Tools I use to design, develop, simulate, and build engineering solutions.
+          </p>
+        </div>
+
+        <div class="tools-hint reveal-up">
+          <span class="tools-hint__dot" aria-hidden="true"></span>
+          <span data-i18n="toolsInteractionHint">Hover or tap any application icon to inspect its name and category.</span>
+        </div>
+
+        <div class="tools-categories" id="toolsGrid">
+          <!-- Rendered cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04 — MY BEST TEAM (AI TOOLS LOGO GALLERY) -->
+    <section class="ai-team section" id="ai-team">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index" data-i18n="aiIndex">04 // DIGITAL WORKFLOW</span>
+            <h2 class="section-title"><span data-i18n="aiTitle">MY BEST TEAM</span><span class="accent-dot">.</span></h2>
+          </div>
+          <p class="section-subtitle" data-i18n="aiSubtitle">
+            AI-powered tools that support my learning, creativity, research, and development workflow.
+          </p>
+        </div>
+
+        <div class="ai-showcase reveal-up" id="aiTeamGrid">
+          <!-- Rendered cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05 — WHAT I DO (9 CORE AREAS) -->
+    <section class="expertise section" id="what-i-do">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index" data-i18n="whatIDoIndex">05 // CORE DOMAINS</span>
+            <h2 class="section-title"><span data-i18n="whatIDoTitle">WHAT I DO</span><span class="accent-dot">.</span></h2>
+          </div>
+          <p class="section-subtitle" data-i18n="whatIDoSubtitle">
+            Technical domains explored across coursework, laboratory prototyping, and hardware-software projects.
+          </p>
+        </div>
+
+        <div class="expertise__grid" id="expertiseGrid">
+          <!-- Rendered cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06 — SELECTED WORK -->
+    <section class="work section" id="work">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index" data-i18n="workIndex">06 // PORTFOLIO ARCHIVE</span>
+            <h2 class="section-title"><span data-i18n="workTitle">SELECTED WORK</span><span class="accent-dot">.</span></h2>
+          </div>
+          <p class="section-subtitle" data-i18n="workSubtitle">
+            Engineering and automation projects. Select any project to inspect system architecture, hardware, software, and documentation.
+          </p>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Rendered cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07 — TIMELINE (EDUCATION, ORGANIZATION & EXPERIENCE) -->
+    <section class="timeline-section section" id="timeline">
+      <div class="container">
+        <div class="section-header section-header--split reveal-up">
+          <div>
+            <span class="section-index" data-i18n="timelineIndex">07 // ACADEMIC &amp; ACTIVITIES</span>
+            <h2 class="section-title"><span data-i18n="timelineTitle">TIMELINE</span><span class="accent-dot">.</span></h2>
+          </div>
+          <p class="section-subtitle" data-i18n="timelineSubtitle">
+            Academic foundation, student organization involvement, and expandable records for upcoming experiences and certificates.
+          </p>
+        </div>
+
+        <div class="timeline" id="timelineList">
+          <!-- Rendered cleanly by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08 — CONTACT -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="contact__inner">
+          <div class="contact__header reveal-up">
+            <span class="section-index" data-i18n="contactIndex">08 // INITIATE COLLABORATION</span>
+            <h2 class="contact__title" id="contactTitle">
+              LET&rsquo;S BUILD<br>
+              SOMETHING<br>
+              TOGETHER<span class="accent-dot">.</span>
+            </h2>
+            <p class="contact__desc" data-i18n="contactDesc">
+              Open to internship opportunities, engineering collaboration, and industrial automation projects.
+            </p>
+          </div>
+
+          <div class="contact__actions reveal-up">
+            <a
+              href="mailto:abiroots22@gmail.com"
+              class="btn btn--primary btn--lg"
+              id="contactEmailBtn"
+              data-cursor="interactive"
+              data-cursor-text="EMAIL"
+            >
+              <span data-i18n="btnContactEmail">Contact via Email</span>
+              <i data-lucide="mail" class="btn__icon"></i>
+            </a>
+
+            <button
+              type="button"
+              class="btn btn--secondary btn--lg"
+              id="copyEmailBtn"
+              data-cursor="interactive"
+              data-cursor-text="COPY"
+            >
+              <span data-i18n="btnCopyEmail">Copy Email</span>
+              <i data-lucide="copy" class="btn__icon"></i>
+            </button>
+
+            <div class="contact__email-slot">
+              <span class="contact__email-label" data-i18n="directEmailLabel">DIRECT EMAIL</span>
+              <a href="mailto:abiroots22@gmail.com" class="contact__email-value" data-cursor="interactive">abiroots22@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact__channels reveal-up">
+            <a href="https://www.linkedin.com/in/abimanyu-erwantama-88191043a/" target="_blank" rel="noopener noreferrer" class="channel-card" data-cursor="interactive" data-cursor-text="OPEN">
+              <div class="channel-card__top">
+                <span class="channel-card__idx">01</span>
+                <i data-lucide="arrow-up-right" class="channel-card__arrow" aria-hidden="true"></i>
+              </div>
+              <span class="channel-card__name">LinkedIn</span>
+              <span class="channel-card__handle">Abimanyu Erwantama</span>
+            </a>
+
+            <a href="https://github.com/abeexe" target="_blank" rel="noopener noreferrer" class="channel-card" data-cursor="interactive" data-cursor-text="OPEN">
+              <div class="channel-card__top">
+                <span class="channel-card__idx">02</span>
+                <i data-lucide="arrow-up-right" class="channel-card__arrow" aria-hidden="true"></i>
+              </div>
+              <span class="channel-card__name">GitHub</span>
+              <span class="channel-card__handle">abeexe</span>
+            </a>
+
+            <a href="https://www.instagram.com/manyu.e/" target="_blank" rel="noopener noreferrer" class="channel-card" data-cursor="interactive" data-cursor-text="OPEN">
+              <div class="channel-card__top">
+                <span class="channel-card__idx">03</span>
+                <i data-lucide="arrow-up-right" class="channel-card__arrow" aria-hidden="true"></i>
+              </div>
+              <span class="channel-card__name">Instagram</span>
+              <span class="channel-card__handle">@manyu.e</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@mnyu.erw" target="_blank" rel="noopener noreferrer" class="channel-card" data-cursor="interactive" data-cursor-text="OPEN">
+              <div class="channel-card__top">
+                <span class="channel-card__idx">04</span>
+                <i data-lucide="arrow-up-right" class="channel-card__arrow" aria-hidden="true"></i>
+              </div>
+              <span class="channel-card__name">TikTok</span>
+              <span class="channel-card__handle">@mnyu.erw</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">ABIMANYU ERWANTAMA &copy; 2026</p>
+      <div class="footer__meta">
+        <span>PONOROGO, EAST JAVA, INDONESIA</span>
+        <span class="divider-slash">/</span>
+        <a href="#hero" class="footer__top-link" data-i18n="backToTop" data-cursor="interactive">BACK TO TOP &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__backdrop" id="modalBackdrop"></div>
+    <div class="modal__panel" id="modalPanel" tabindex="-1">
+      <div class="modal__topbar">
+        <div class="modal__topbar-meta">
+          <span id="modalIndex">PROJECT 01</span>
+          <span class="divider-slash">/</span>
+          <span id="modalCategory">CATEGORY</span>
+        </div>
+        <button type="button" class="modal__close" id="modalCloseBtn" aria-label="Close project details" data-cursor="interactive">
+          <span data-i18n="modalClose">CLOSE</span>
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="modal__body" id="modalBody">
+        <div class="modal__hero">
+          <div class="modal__heading-group">
+            <span class="modal__year" id="modalYear">STATUS</span>
+            <h2 class="modal__title" id="modalTitle">Project Title</h2>
+            <ul class="modal__tags" id="modalTags"></ul>
+          </div>
+          <div class="modal__media" id="modalMedia"></div>
+        </div>
+
+        <div class="modal__sections">
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingOverview">01 // Overview</h3>
+            <p id="modalOverview"></p>
+          </div>
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingObjectives">02 // Objectives</h3>
+            <p id="modalObjectives"></p>
+          </div>
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingArchitecture">03 // System Architecture</h3>
+            <p id="modalArchitecture"></p>
+          </div>
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingHardware">04 // Hardware</h3>
+            <ul class="modal__list" id="modalHardware"></ul>
+          </div>
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingSoftware">05 // Software</h3>
+            <ul class="modal__list" id="modalSoftware"></ul>
+          </div>
+          <div class="modal__block">
+            <h3 data-i18n="modalHeadingContribution">06 // My Contribution</h3>
+            <p id="modalContribution"></p>
+          </div>
+          <div class="modal__block modal__block--full">
+            <h3 data-i18n="modalHeadingDocs">07 // Project Documentation</h3>
+            <p id="modalDocumentation"></p>
+          </div>
+        </div>
+
+        <div class="modal__gallery-wrap">
+          <h3 data-i18n="modalHeadingGallery">08 // Gallery</h3>
+          <div class="modal__gallery" id="modalGallery"></div>
+        </div>
+
+        <div class="modal__footer">
+          <div id="modalRepoWrap"></div>
+          <div class="modal__nav">
+            <button type="button" class="btn btn--secondary btn--sm" id="modalPrevBtn" data-cursor="interactive">
+              <i data-lucide="arrow-left" class="btn__icon"></i>
+              <span data-i18n="modalPrev">Previous</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" id="modalNextBtn" data-cursor="interactive">
+              <span data-i18n="modalNext">Next</span>
+              <i data-lucide="arrow-right" class="btn__icon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vendor Scripts -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.fog.min.js"></script>
+
+  <!-- Main Script -->
+  <script src="foto.js"></script>
+  <script src="script.js"></script>
+  <script src="envelope.js"></script>
+  <script src="builder.js"></script>
+  <script src="effects.js" defer></script>
+  <script src="social.js" defer></script>
+</body>
+</html>

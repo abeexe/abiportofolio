@@ -1,0 +1,47 @@
+/* Halaman "dirakit" oleh banyak kursor putih secara halus, menulis per kata/huruf & mengeblok elemen/foto */
+main{overflow-x:clip}
+.bld-layer{position:absolute;inset:0 0 auto 0;overflow:hidden;pointer-events:none;z-index:10001}
+.bld-cur,.bld-key{position:absolute;left:0;top:0;opacity:0}
+.bld-cur{width:23px;height:29px;fill:#ffffff;stroke:#111111;stroke-width:1.25;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+.bld-key{min-width:34px;height:32px;padding:0 8px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:#ffffff;color:#111111;border:1px solid #bdbdbd;box-shadow:0 4px 0 #9a9a94,0 10px 18px rgba(0,0,0,.35);font:600 12px var(--font-mono)}
+
+.bld-pending :is(.hero__topbar,.hero__eyebrow,.line-wrap,.hero__role,.hero__headline,.hero__tagline,.hero__actions,.hero__socials,.hero__media,.hero__scroll,.section-header,.about__statement,.spec-item,.about__body > p,.tools-hint,.tool-group__header,.tool-card,.ai-card,.radial-stage,.reel .project-card:first-child,.reel-toc,.timeline-item,.contact__header,.contact__actions > *,.channel-card):not(.bld-done){opacity:0!important}
+
+.bld-w{opacity:0}
+.bld-w.bld-on{opacity:1}
+.bld-wall{position:absolute;z-index:4;pointer-events:none}
+.bld-wall i{position:absolute;background-repeat:no-repeat;border-radius:2px}
+.bld-wall i.bld-blank{background:var(--accent-tint);border:1px solid var(--accent)}
+.bld-word{white-space:nowrap}
+
+/* Efek tulisan tangan / mengetik per huruf yang mengalir */
+.bld-c{position:relative;display:inline-block;opacity:0;transform:translateY(4px) scale(.95);transition:opacity .16s ease-out,transform .22s cubic-bezier(.22,1,.36,1)}
+.bld-c.bld-on,.bld-ghost .bld-c{opacity:1!important;transform:none}
+.bld-c.bld-num{color:transparent!important;-webkit-text-fill-color:transparent}
+.bld-c.bld-num::after{content:attr(data-d);position:absolute;left:0;top:0;color:var(--accent);-webkit-text-fill-color:var(--accent);font-family:var(--font-mono)}
+.bld-caret::after{content:"";position:absolute;right:-2.5px;top:.08em;bottom:.08em;width:2px;border-radius:2px;background:#ffffff;box-shadow:0 0 8px rgba(255,255,255,.85)}
+
+/* Efek kursor mengeblok area elemen dan blok foto */
+.bld-sel{position:absolute;box-sizing:border-box;border:1.5px solid #ffffff;background:rgba(255,255,255,.09);border-radius:3px}
+.bld-sel::before{content:"";position:absolute;inset:-4px;background:linear-gradient(#fff,#fff) 0 0,linear-gradient(#fff,#fff) 100% 0,linear-gradient(#fff,#fff) 0 100%,linear-gradient(#fff,#fff) 100% 100%;background-size:6px 6px;background-repeat:no-repeat}
+.bld-sel::after{content:attr(data-size);position:absolute;right:0;top:100%;margin-top:5px;padding:2px 6px;white-space:nowrap;background:#ffffff;color:#111111;border-radius:3px;font:600 10px var(--font-mono);box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.bld-tile-sel{position:absolute;box-sizing:border-box;border:1.5px solid #ffffff;background:rgba(255,255,255,.16);border-radius:2px;pointer-events:none}
+
+.bld-ghost{position:absolute!important;left:0;top:0;margin:0!important;box-sizing:border-box;overflow:hidden;outline:1.5px dashed #ffffff}
+.bld-mosaic{position:absolute;z-index:4;pointer-events:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
+
+.bld-bot{position:absolute;left:0;top:0;opacity:0;z-index:2;will-change:transform,opacity}
+.bld-bot .bld-cur{display:block;position:static;opacity:1;fill:#ffffff}
+.bld-tag{position:absolute;left:18px;top:24px;padding:2px 7px;border-radius:4px;background:#ffffff;border:1px solid #111111;color:#0a0a0a;font:600 10px var(--font-mono);white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.32)}
+
+.boot{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left));background:#07090F;color:#ffffff;font-family:var(--font-mono);cursor:pointer;transition:clip-path .45s cubic-bezier(.7,0,.2,1);clip-path:inset(0)}
+.boot--out{clip-path:inset(50% 0);pointer-events:none}
+.boot__box{width:min(460px,100%)}
+.boot__log{height:7.2em;margin:0 0 20px;font:500 13px/1.8 var(--font-mono);color:#FFD447;white-space:pre-wrap}
+.boot__logo{display:table;font:700 clamp(4rem,14vw,7rem)/1 var(--font-display);letter-spacing:-.05em}
+.boot__logo span{color:#FFD447}
+.boot__num{margin-top:12px;text-align:right;font-size:2.5rem;font-variant-numeric:tabular-nums}
+.boot__bar{height:3px;background:#141F3B}
+.boot__bar i{display:block;height:100%;background:linear-gradient(90deg,#1E3A8A,#FFD447,#FFFFFF);transform-origin:0 50%;transform:scaleX(0)}
+.boot__box p{margin:14px 0 0;font-size:11px;text-align:center;color:#999}
+.skip-anim{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:10003;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(10,12,20,.85);color:#fff;font:600 12px var(--font-sans);cursor:pointer}
